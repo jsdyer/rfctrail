@@ -5,7 +5,7 @@ A browser explorer for the Internet's specifications: search the complete retain
 **Public app:** https://coolcode.ca/rfctrail/
 
 <!-- coolcode:guide -->
-Search **9110** for HTTP Semantics, **DNS** for a topic, or an author's name. Select an RFC, then follow **Obsoletes**, **Obsoleted by**, **Updates** and **Updated by**. The timeline is ordered by publication month, not by the date a status changed. Extend the trail to two or three connections to inspect a wider family. RFC status and replacement are separate facts: an obsolete document is not automatically Historic, and not every RFC is a standard. Save trail JSON or export filtered CSV to retain the evidence. A first capture establishes the baseline; later changed index captures enable comparisons.
+Choose a question about private router addresses, packet-carrying pigeons or HTTP. Open more examples for the first RFC, robots.txt and the teapot error. Each reading note points into the original text or its history. You can also search by number, keyword or author. Select an RFC, then follow **Obsoletes**, **Obsoleted by**, **Updates** and **Updated by**. The timeline is ordered by publication month, not by the date a status changed. Extend the trail to two or three connections to inspect a wider family. RFC status and replacement are separate facts: an obsolete document is not automatically Historic, and not every RFC is a standard. Save trail JSON or export filtered CSV to retain the evidence. A first capture establishes the baseline; later changed index captures enable comparisons.
 <!-- /coolcode:guide -->
 
 ## What is included
@@ -36,6 +36,8 @@ Edit [`web/config.json`](web/config.json). The full index is already searchable;
 ```json
 {"label":"IPv6", "query":"IPv6", "rfc":8200}
 ```
+
+Add numbered reading suggestions to `readingList` with a group label and records containing `rfc`, `title` and `note`. Cards appear only when the selected capture contains that number. Their links (for example [RFC 2324](https://coolcode.ca/rfctrail/#rfc=2324)) open the record in the newest capture on a fresh visit. The notes are editorial. Follow the full text for context.
 
 `defaultRfc` selects the initial document. `pageSize` controls result pagination (1–100). `maximumTrailNodes` bounds graph exploration (1–300; default 80). These are performance limits, not coverage limits. `retainedCaptures` controls retained changed index editions (1–52; default 8). `minimumRecords`, `maximumRecords`, `maximumSourceBytes` and `maximumDropFraction` protect against truncated or malformed source responses. The current producer deliberately accepts only the documented official `sourceUrl`; a new source needs an explicit parser/validation change.
 

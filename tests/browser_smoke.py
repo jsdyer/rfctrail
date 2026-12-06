@@ -15,6 +15,16 @@ def main():
    with sync_playwright() as p:
     browser=p.chromium.launch();page=browser.new_page(viewport={'width':1280,'height':1000});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto(f'http://127.0.0.1:{server.server_port}/example-tool/');expect(page.locator('#record-title')).to_have_text('HTTP Semantics',timeout=20000)
+    page.locator('#from').fill('2025')
+    page.locator('#more-picks summary').click()
+    page.locator('#reading a[href="#rfc=2324"]').click()
+    expect(page.locator('#record-number')).to_have_text('RFC 2324')
+    expect(page.locator('#reading-note')).to_contain_text('418')
+    expect(page.locator('#from')).to_have_value('')
+    expect(page.locator('#links a').first).to_have_attribute('href','https://www.rfc-editor.org/rfc/rfc2324.html')
+    page.reload()
+    expect(page.locator('#query')).to_have_value('2324')
+    expect(page.locator('#record')).to_be_focused()
     page.locator('#query').fill('2324');expect(page.locator('#result-count')).to_have_text('1 matching RFCs');page.locator('#results button').click();expect(page.locator('#record-number')).to_have_text('RFC 2324')
     with page.expect_download() as download:page.locator('#save').click()
     assert download.value.suggested_filename=='rfc-2324-trail.json'

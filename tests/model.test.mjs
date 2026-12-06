@@ -10,3 +10,15 @@ test('capture comparisons preserve actual changed fields and absent IDs',()=>{co
 test('receipts preserve capture date and bounded relationships',()=>{const c=cap([record(1,{updates:[2]}),record(2)]),r=receipt(c,buildGraph(c.records),1,{depth:1,limit:80});assert.equal(r.capturedAt,c.capturedAt);assert.equal(r.records.length,2);assert.equal(r.relationships[0].from,1);});
 test('CSV formula safety and safe publisher URLs',()=>{assert.match(csv([record(1,{title:'=danger'})]),/"'=danger"/);assert.equal(rfcUrl(9110),'https://www.rfc-editor.org/info/rfc9110');assert.throws(()=>rfcUrl('9110/bad'));});
 test('complete real capture is valid and expandable beyond starter topics',()=>{const index=JSON.parse(readFileSync(new URL('../web/data/index.json',import.meta.url))),data=validateCapture(JSON.parse(gunzipSync(readFileSync(new URL('../web/data/'+index.captures[0].file,import.meta.url)))));assert.equal(data.records.length,index.captures[0].recordCount);assert.ok(data.records.length>5000);assert.ok(data.records.some(r=>r.id===2324));assert.equal(filterRecords(data.records,{query:'2324'})[0].id,2324);const g=buildGraph(data.records);assert.ok(neighbors(g,9110).obsoletes.includes(7231));});
+
+test('reading links are unique and open real indexed RFCs',()=>{
+ const read=name=>JSON.parse(readFileSync(new URL('../web/'+name,import.meta.url)));
+ const latest=read('data/index.json').captures[0];
+ const graph=buildGraph(JSON.parse(gunzipSync(readFileSync(new URL('../web/data/'+latest.file,import.meta.url)))).records);
+ const seen=new Set();
+ for(const {rfc,title,note} of read('config.json').readingList.flatMap(g=>g.records)){
+   assert.ok(!seen.has(rfc) && graph.byId.has(rfc) && title && note);
+   seen.add(rfc);
+ }
+ assert.ok(seen.has(1) && seen.has(1149) && seen.has(2324));
+});

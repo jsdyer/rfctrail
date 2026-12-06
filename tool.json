@@ -1,7 +1,7 @@
 {
   "id": "rfctrail",
   "title": "RFC Trail",
-  "description": "Follow Internet specifications through their updates, replacements and publication history.",
+  "description": "Explore the first RFC, private IP addresses, DNS over HTTPS and the teapot error. Trace updates and replacements across the RFC index.",
   "category": "projects",
   "tags": [
     "RFC",
@@ -9,7 +9,7 @@
     "IETF",
     "protocols",
     "history",
-    "networking"
+    "networking", "teapot", "carrier pigeons", "robots.txt", "private IP addresses", "DNS over HTTPS"
   ],
   "icon": "network",
   "url": "/rfctrail/",

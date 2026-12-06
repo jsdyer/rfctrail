@@ -8,6 +8,88 @@
   "defaultRfc": 9110,
   "pageSize": 30,
   "maximumTrailNodes": 80,
+  "readingList": [
+    {
+      "label": "Start here",
+      "records": [
+        {
+          "rfc": 1918,
+          "title": "Why does my router use 192.168?",
+          "note": "Find the three address ranges reserved for private networks. Follow the older document this one replaced."
+        },
+        {
+          "rfc": 1149,
+          "title": "Could a pigeon carry an IP packet?",
+          "note": "An April Fools’ proposal takes bird delivery seriously. Follow its updates to see how the joke continued."
+        },
+        {
+          "rfc": 2616,
+          "title": "What replaced HTTP/1.1’s rule book?",
+          "note": "Look under Obsoleted by. The 1999 document split into several specifications. Follow RFC 7231 to see what happened next."
+        }
+      ]
+    },
+    {
+      "label": "Everyday internet",
+      "records": [
+        {
+          "rfc": 8484,
+          "title": "What does DNS over HTTPS send?",
+          "note": "Look at the examples of the same DNS question sent using HTTP GET and POST."
+        },
+        {
+          "rfc": 9111,
+          "title": "Why does a browser reuse an old copy?",
+          "note": "Read the freshness rules and see when a cache asks the server to check its copy."
+        },
+        {
+          "rfc": 9309,
+          "title": "What does robots.txt actually do?",
+          "note": "See how a crawler decides which rules apply to it and what happens when the file is unavailable."
+        }
+      ]
+    },
+    {
+      "label": "How it started",
+      "records": [
+        {
+          "rfc": 1,
+          "title": "What was the very first RFC about?",
+          "note": "Read Steve Crocker’s 1969 notes on how early network computers might communicate."
+        },
+        {
+          "rfc": 1855,
+          "title": "What counted as good manners online in 1995?",
+          "note": "Look for advice about email replies, signatures and posting to discussion groups."
+        },
+        {
+          "rfc": 8200,
+          "title": "How far back does IPv6 go?",
+          "note": "Follow Obsoletes to RFC 2460, then follow that document back to RFC 1883."
+        }
+      ]
+    },
+    {
+      "label": "Internet curiosities",
+      "records": [
+        {
+          "rfc": 2324,
+          "title": "Why is there an “I’m a teapot” error?",
+          "note": "This April Fools’ coffee protocol gives a teapot a reason to return code 418. Look for section 2.3.2."
+        },
+        {
+          "rfc": 1925,
+          "title": "What are the twelve networking truths?",
+          "note": "An April Fools’ list offers practical advice about complexity, speed and tradeoffs."
+        },
+        {
+          "rfc": 3514,
+          "title": "Could a packet label itself evil?",
+          "note": "An April Fools’ proposal imagines that every sender will politely mark malicious traffic with a single bit."
+        }
+      ]
+    }
+  ],
   "presets": [
     {"label": "HTTP", "query": "HTTP", "rfc": 9110},
     {"label": "TLS", "query": "TLS", "rfc": 8446},
