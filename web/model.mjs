@@ -8,7 +8,7 @@ export function validateCapture(data){
 }
 export function filterRecords(records,{query='',status='',stream='',from='',to='',sort='newest'}={}){
  const low=from===''?null:Number(from),high=to===''?null:Number(to);if((low!==null&&(!Number.isInteger(low)||low<1900||low>2200))||(high!==null&&(!Number.isInteger(high)||high<1900||high>2200))||(low!==null&&high!==null&&low>high))throw Error('Use years from 1900 to 2200, with the start no later than the end.');
- const exact=query.trim().match(/^(?:rfc\s*)?(\d+)$/i),terms=query.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+ const exact=query.trim().match(/^(?:rfc\s*[-:#]?\s*)?(\d+)$/i),terms=query.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
  return records.filter(r=>(exact?r.id===Number(exact[1]):terms.every(t=>[r.title,...r.authors,...r.keywords,...r.also,r.group,r.draft].join(' ').toLocaleLowerCase().includes(t)))&&(!status||r.status===status)&&(!stream||r.stream===stream)&&(low===null||Number(r.date.slice(0,4))>=low)&&(high===null||Number(r.date.slice(0,4))<=high)).sort((a,b)=>sort==='number'?a.id-b.id:sort==='oldest'?a.date.localeCompare(b.date)||a.id-b.id:b.date.localeCompare(a.date)||b.id-a.id);
 }
 export function buildGraph(records){

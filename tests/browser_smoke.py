@@ -25,7 +25,7 @@ def main():
     page.reload()
     expect(page.locator('#query')).to_have_value('2324')
     expect(page.locator('#record')).to_be_focused()
-    page.locator('#query').fill('2324');expect(page.locator('#result-count')).to_have_text('1 matching RFCs');page.locator('#results button').click();expect(page.locator('#record-number')).to_have_text('RFC 2324')
+    page.locator('#query').fill('2324');expect(page.locator('#result-count')).to_have_text('1 matching RFC');page.locator('#results button').click();expect(page.locator('#record-number')).to_have_text('RFC 2324')
     with page.expect_download() as download:page.locator('#save').click()
     assert download.value.suggested_filename=='rfc-2324-trail.json'
     page.locator('#query').fill('9110');page.locator('#results button').click();page.locator('#relations button',has_text='RFC 7231').click();expect(page.locator('#record-number')).to_have_text('RFC 7231')

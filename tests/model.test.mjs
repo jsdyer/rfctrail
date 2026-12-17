@@ -22,3 +22,9 @@ test('reading links are unique and open real indexed RFCs',()=>{
  }
  assert.ok(seen.has(1) && seen.has(1149) && seen.has(2324));
 });
+
+test('pasted RFC labels keep the whole number',()=>{
+ for (const query of ['RFC-9110', 'RFC #9110', 'RFC: 9110', 'rfc9110']) {
+  assert.deepEqual(filterRecords([record(911),record(9110),record(91101)],{query}).map(r=>r.id),[9110]);
+ }
+});
