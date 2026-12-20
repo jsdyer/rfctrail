@@ -15,6 +15,11 @@ def main():
    with sync_playwright() as p:
     browser=p.chromium.launch();page=browser.new_page(viewport={'width':1280,'height':1000});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto(f'http://127.0.0.1:{server.server_port}/example-tool/');expect(page.locator('#record-title')).to_have_text('HTTP Semantics',timeout=20000)
+    page.locator('#query').fill('RFC-1883')
+    page.locator('#query').press('Enter')
+    expect(page.locator('#paths .step')).to_have_text(['RFC 1883','RFC 2460','RFC 8200'])
+    page.locator('#paths button').last.click()
+    expect(page.locator('#record-number')).to_have_text('RFC 8200')
     page.locator('#from').fill('2025')
     page.locator('#more-picks summary').click()
     page.locator('#reading a[href="#rfc=2324"]').click()

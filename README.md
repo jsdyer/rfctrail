@@ -8,6 +8,12 @@ A browser explorer for the Internet's specifications: search the complete retain
 Choose a question about private router addresses, packet-carrying pigeons or HTTP. Open more examples for the first RFC, robots.txt and the teapot error. Each reading note points into the original text or its history. You can also search by number, keyword or author. Select an RFC, then follow **Obsoletes**, **Obsoleted by**, **Updates** and **Updated by**. The timeline is ordered by publication month, not by the date a status changed. Extend the trail to two or three connections to inspect a wider family. RFC status and replacement are separate facts: an obsolete document is not automatically Historic, and not every RFC is a standard. Save trail JSON or export filtered CSV to retain the evidence. A first capture establishes the baseline; later changed index captures enable comparisons.
 <!-- /coolcode:guide -->
 
+## Follow a replacement path
+
+Enter **RFC 1883** and press Enter or choose **Open first**. The [original IPv6 specification](https://coolcode.ca/rfctrail/#rfc=1883) leads through RFC 2460 to RFC 8200. Choose any stop to open its record. **Results** brings you back to your filtered list.
+
+For each endpoint, the explorer shows one shortest path through the selected capture’s **Obsoleted by** links. An endpoint means that no further replacement is recorded on that path in this capture. Other documents can still update it. The direct relationship diagram and timeline show updates separately.
+
 ## What is included
 
 - The official RFC Editor XML index, including all published `rfc-entry` records, rather than a fixed list of example specifications.

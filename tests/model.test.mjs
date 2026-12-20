@@ -28,3 +28,24 @@ test('pasted RFC labels keep the whole number',()=>{
   assert.deepEqual(filterRecords([record(911),record(9110),record(91101)],{query}).map(r=>r.id),[9110]);
  }
 });
+
+import {replacementPaths} from '../web/model.mjs';
+
+test('a split and rejoined standard shows one shortest path per terminal RFC',()=>{
+  const graph=buildGraph([
+    record(1,{obsoletedBy:[2,3],updatedBy:[5]}),
+    record(2,{obsoletedBy:[4,6]}),
+    record(3,{obsoletedBy:[4]}),
+    record(4),record(5)
+  ]);
+  assert.deepEqual(replacementPaths(graph,1),[
+    {ids:[1,2,4],missing:false},{ids:[1,2,6],missing:true}
+  ]);
+  assert.deepEqual(replacementPaths(graph,4),[]);
+  assert.throws(()=>replacementPaths(graph,7));
+});
+test('a cycle terminates and an update alone never counts as a replacement',()=>{
+  const graph=buildGraph([record(1,{obsoletes:[2]}),record(2,{obsoletes:[1]}),record(3,{updatedBy:[1]})]);
+  assert.deepEqual(replacementPaths(graph,1),[]);
+  assert.deepEqual(replacementPaths(graph,3),[]);
+});

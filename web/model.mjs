@@ -30,3 +30,25 @@ export function csv(records){const q=x=>{let s=String(x??'');if(/^[=+@\t\r-]/.te
 export function rfcUrl(id,where='editor'){if(!Number.isInteger(id)||id<1||id>999999)throw Error('Invalid RFC number.');return where==='tracker'?`https://datatracker.ietf.org/doc/rfc${id}/`:where==='errata'?`https://www.rfc-editor.org/errata/rfc${id}`:`https://www.rfc-editor.org/info/rfc${id}`;}
 export async function readBounded(stream,limit){const reader=stream.getReader(),chunks=[];let length=0;try{for(;;){const {done,value}=await reader.read();if(done)break;length+=value.length;if(length>limit)throw Error('Capture is larger than the supported size.');chunks.push(value);}}finally{await reader.cancel().catch(()=>{});}const out=new Uint8Array(length);let n=0;for(const c of chunks){out.set(c,n);n+=c.length;}return out;}
 export async function fetchBytes(url,limit=10*1024*1024){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),30000);try{const r=await fetch(url,{signal:controller.signal});if(!r.ok)throw Error(`Request returned HTTP ${r.status}.`);return await readBounded(r.body,limit);}catch(e){if(controller.signal.aborted)throw Error('The download timed out. Reload to try again.');throw e;}finally{clearTimeout(timer);}}
+
+// Follow only incoming "obsoletes" links. A document may have several successors.
+// BFS gives one shortest example for each endpoint, even if the chain branches.
+export function replacementPaths(graph, start) {
+  if (!graph.byId.has(start)) throw Error('RFC is not present in this capture.');
+  const queue = [start], parent = new Map([[start,null]]), paths = [];
+  for (const id of queue) {
+    const missing = !graph.byId.has(id);
+    const successors = missing ? [] : neighbors(graph,id).obsoletedBy;
+    if (id !== start && !successors.length) {
+      const ids = [];
+      for (let n=id; n!==null; n=parent.get(n)) ids.push(n);
+      paths.push({ids:ids.reverse(), missing});
+    }
+    for (const next of successors) {
+      if (parent.has(next)) continue;
+      parent.set(next,id);
+      queue.push(next);
+    }
+  }
+  return paths;
+}
