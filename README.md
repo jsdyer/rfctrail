@@ -5,8 +5,16 @@ A browser explorer for the Internet's specifications: search the complete retain
 **Public app:** https://coolcode.ca/rfctrail/
 
 <!-- coolcode:guide -->
-Choose a question about private router addresses, packet-carrying pigeons or HTTP. Open more examples for the first RFC, robots.txt and the teapot error. Each reading note points into the original text or its history. You can also search by number, keyword or author. Select an RFC, then follow **Obsoletes**, **Obsoleted by**, **Updates** and **Updated by**. The timeline is ordered by publication month, not by the date a status changed. Extend the trail to two or three connections to inspect a wider family. RFC status and replacement are separate facts: an obsolete document is not automatically Historic, and not every RFC is a standard. Save trail JSON or export filtered CSV to retain the evidence. A first capture establishes the baseline; later changed index captures enable comparisons.
+Start with the pigeon proposal. The RFC Editor lists separate follow-ups for delivery options and IPv6. Compare those with the email format rule, then choose **Most updated** to see which documents lead across the index. Open more examples for the first RFC, robots.txt and the teapot error. Each reading note points into the original text or its history. You can also search by number, keyword or author. Select an RFC, then follow **Obsoletes**, **Obsoleted by**, **Updates** and **Updated by**. The timeline is ordered by publication month, not by the date a status changed. Extend the trail to two or three connections to inspect a wider family. RFC status and replacement are separate facts: an obsolete document is not automatically Historic, and not every RFC is a standard. Save trail JSON or export filtered CSV to retain the evidence. A first capture establishes the baseline; later changed index captures enable comparisons.
 <!-- /coolcode:guide -->
+
+## Try the two sequels
+
+[Open the pigeon comparison](https://coolcode.ca/rfctrail/?paper=1149&update=6214#updates). The [April 1990 original](https://www.rfc-editor.org/rfc/rfc1149.html) imagines sending a packet on paper. [RFC 2549](https://www.rfc-editor.org/rfc/rfc2549.html) adds delivery classes and [RFC 6214](https://www.rfc-editor.org/rfc/rfc6214.html) considers IPv6. Compare the RFC Editor’s March 2011 index label with April 1 on the text of RFC 6214.
+
+The bars count distinct published documents with a direct Updates link, including inverse declarations. Records on both ends have to exist in the selected capture. Replacements, citations, errata and transitive steps do not count. The numbers do not measure adoption, importance or edit frequency. The email example is RFC 5322 alone.
+
+Choose **Most updated** to rank the entire retained index by that count. Ties use ascending RFC numbers. Try [domain names and geographic coordinates](https://coolcode.ca/rfctrail/?paper=1035&update=1876#updates). The link carries only the selected document and follow-up numbers and opens against the latest edition. Use the edition selector to check older metadata. Configure the three reading prompts and their explanations in `web/updates-model.mjs`.
 
 ## Follow a replacement path
 

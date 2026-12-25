@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{{DESCRIPTION}}"><title>RFC Search and Internet Standards History · CoolCode</title><link rel="canonical" href="https://coolcode.ca/{{TOOL_ID}}/"><link rel="stylesheet" href="./style.css">{{VISIT_COUNTER}}<script type="module" src="./app.mjs?v=paths1"></script><meta name="application-name" content="{{TITLE}}">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{{DESCRIPTION}}"><title>RFC Search and Internet Standards History · CoolCode</title><link rel="canonical" href="https://coolcode.ca/{{TOOL_ID}}/"><link rel="icon" href="./post.svg"><link rel="stylesheet" href="./updates.css"><link rel="stylesheet" href="./style.css">{{VISIT_COUNTER}}<script type="module" src="./app.mjs?v=post1"></script><meta name="application-name" content="{{TITLE}}">
 </head>
 <body><a class="skip" href="#explore">Skip to the catalogue</a><header><a class="brand" href="https://coolcode.ca/">CoolCode<span>NETWORK HISTORY</span></a><nav><a href="#method">Sources & method</a><a href="{{SOURCE_URL}}">Source code</a></nav></header>
 <main>
@@ -7,7 +7,7 @@
   <div class="cover">
     <p class="eyebrow">Internet specifications</p>
     <h1>RFC <em>Trail</em></h1>
-    <p class="lead">Find an RFC and follow its updates and replacements.</p>
+    <p class="lead">Explore the documents behind the internet, from email to a joke about carrier pigeons. <a href="#explore">Search the full index ↓</a></p>
   </div>
   <svg class="terminal" aria-hidden="true" viewBox="0 0 404 204" width="404" height="204">
     <defs>
@@ -51,6 +51,52 @@
     <rect x="117" y="29" width="134" height="88" rx="14" fill="url(#scan)"/>
     <path stroke="#fff1ab" stroke-width="2" d="M65 13v17m-9-8h18m240-3v13m-6-7h12m29 102v12m-6-6h12"/>
   </svg>
+</section>
+<section id="updates" hidden aria-labelledby="updates-title">
+  <div class="post-header">
+    <div>
+      <p class="eyebrow">The RFC Editor’s index · <span id="edition-date"></span></p>
+      <h2 id="updates-title">Pigeon post got a sequel?</h2>
+      <p id="post-intro"></p>
+    </div>
+    <svg class="bird" viewBox="0 0 190 104" aria-hidden="true" shape-rendering="crispEdges">
+      <path stroke="#9a86c9" stroke-width="3" stroke-dasharray="5 6" fill="none" d="M0 81Q65 39 90 78T167 64"/>
+      <path fill="#9e95d5" d="M30 28h26v6h18v6h26v8h-4v9H72v-7H52v-6H40v-9H30z"/>
+      <path fill="#8df5d5" d="M119 22h24v7h7v14h-7v13h-13v10h-17v8H59V61h19V48h25V35h9v-7h7Z"/>
+      <path fill="#fff4db" d="M36 2h23v6h21v7h13v9h8v8h7v19H86v-7H73v-8H57v-9H43v-9H36zM86 60h44v6h-17v8H86Z"/>
+      <path fill="#ffb86e" d="M150 32h9v5h10v5h-19zM93 73h5v9h-5z"/>
+      <path fill="#241d3d" d="M132 31h6v6h-6z"/>
+      <path fill="#c2b5ff" d="M62 61H28v7h13v5h-7v6h28V73H82V60z"/>
+      <path fill="#ffca83" d="M77 79h37v22H77z"/>
+      <path d="m77 79 18 14 19-14" stroke="#42274d" fill="none" stroke-width="3"/>
+      <path stroke="#8df5d5" stroke-width="3" d="M166 14h14m-7-7v14M14 39h10m-5-5v10"/>
+    </svg>
+  </div>
+  <div class="post-grid">
+    <div class="post-choices">
+      <div class="post-mode"><button id="oddities" type="button">Birds vs email</button><button id="leaders" type="button">Most updated</button></div>
+      <p class="post-caption" id="post-caption"></p>
+      <div id="post-list"></div>
+      <p class="post-note" id="post-note"></p>
+    </div>
+    <div class="post-sheet">
+      <div aria-live="polite" aria-atomic="true">
+        <p id="post-label" class="eyebrow"></p><h3 id="post-title"></h3>
+        <p id="post-blurb"></p>
+      </div>
+      <div class="post-jumps"><button id="post-open" type="button">Inspect record</button><a id="post-original" target="_blank" rel="noopener">Original text ↗</a></div>
+      <label for="sequel">Read a follow-up</label>
+      <select id="sequel"></select>
+      <p id="sequel-note"></p>
+      <div class="post-jumps"><button id="sequel-open" type="button">Inspect update</button><a id="sequel-text" target="_blank" rel="noopener">Original text ↗</a></div>
+    </div>
+  </div>
+  <a id="post-share" target="_blank" rel="noopener">Link to this comparison ↗</a><details><summary>How to check the count</summary>
+    <p>RFC stands for Request for Comments. Some RFCs set internet standards. Others share ideas, experiments or jokes. Select a row to see its original text and inspect its formal connections in the catalogue below.</p>
+    <p>We count distinct published RFCs that directly update one document in the selected <a href="https://www.rfc-editor.org/rfc-index.xml">RFC Editor index</a>. Both documents must appear in this capture. We count a link once even when it appears in both directions. Replacements, citations and corrections are separate. A follow-up still counts if another document later replaced it.</p>
+    <p>Each row represents a single document. The email row covers the message format in RFC 5322. Email as a whole involves many more rules. A count cannot tell you how widely anyone uses a protocol. Ties are ordered by RFC number.</p>
+    <p>Dates follow the index. One curiosity in the index is RFC 6214, listed for March 2011. The <a href="https://www.rfc-editor.org/rfc/rfc6214.html">published text</a> is dated April 1, 2011.</p>
+  </details>
 </section>
 <section id="explore" class="explore" aria-label="Search the RFC Editor index">
   <form id="filters">
